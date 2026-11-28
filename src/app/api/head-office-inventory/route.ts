@@ -5,6 +5,7 @@ import { readSession } from "@/lib/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const statuses = new Set(["New", "Available", "Issued to Branch", "In Use", "Returned", "Other"]);
+const inventoryItems = new Set(["Router", "Switch", "Firewall", "MikroTik router", "Computer", "Monitor", "Printer", "UPS", "Scanner", "Keyboard", "Mouse"]);
 
 export async function GET(request: Request) {
   const session = readSession(request);
@@ -21,16 +22,21 @@ export async function POST(request: Request) {
   if (!session) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   if (session.role === "branch_user") return NextResponse.json({ error: "Only Zonal IT can receive items from Head Office." }, { status: 403 });
   const input = await request.json().catch(() => null);
-  if (!input || typeof input.item !== "string" || !input.item.trim()) {
-    return NextResponse.json({ error: "Item is required." }, { status: 400 });
+  if (!input || typeof input.item !== "string" || !inventoryItems.has(input.item)) {
+    return NextResponse.json({ error: "Choose a valid inventory item." }, { status: 400 });
+  }
+  const dateReceived = typeof input.date_received === "string" ? input.date_received : "";
+  const parsedReceivedDate = /^\d{4}-\d{2}-\d{2}$/.test(dateReceived) ? new Date(`${dateReceived}T00:00:00Z`) : null;
+  if (!parsedReceivedDate || Number.isNaN(parsedReceivedDate.getTime()) || parsedReceivedDate.toISOString().slice(0, 10) !== dateReceived) {
+    return NextResponse.json({ error: "Choose a valid date received." }, { status: 400 });
   }
   const status = String(input.status || "New");
   if (!statuses.has(status)) return NextResponse.json({ error: "Choose a valid inventory status." }, { status: 400 });
   const result = db().prepare(`INSERT INTO head_office_inventory
-    (item, received_from, brand_model, item_serial_no, status, signature_received, where_supplied,
+    (item, date_received, received_from, brand_model, item_serial_no, status, signature_received, where_supplied,
      date_supplied, sign_it, take_date, remarks)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .run(input.item.trim().slice(0, 120), String(input.received_from || "Head Office").trim().slice(0, 120),
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(input.item, dateReceived, String(input.received_from || "Head Office").trim().slice(0, 120),
       String(input.brand_model || "").trim().slice(0, 160), String(input.item_serial_no || "").trim().slice(0, 120), status,
       String(input.signature_received || "").trim().slice(0, 120), String(input.where_supplied || "").trim().slice(0, 160),
       String(input.date_supplied || "").trim().slice(0, 30), String(input.sign_it || "").trim().slice(0, 120),

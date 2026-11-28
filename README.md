@@ -13,7 +13,7 @@ A local-first web portal prototype for recording branch IT support requests, tra
 - Sign in without a public registration flow and select an assigned branch.
 - Submit an IT problem with problem type, description, optional computer IP, and automatic submission time.
 - View their branch's request status and Zonal IT's resolution notes; submit feedback after resolution.
-- Forward faulty hardware with branch, device, model, serial number, sender, fault description, and timestamp.
+- Forward faulty hardware with a selected submission date, device type (or a typed custom item), model, serial number, sender, and fault description. Branch hardware is tied to the signed-in branch.
 - Download the requisition template and submit completed requisitions to Zonal IT. Submitted requisitions are private to Zonal IT and the administrator.
 - View and download shared files uploaded by Zonal IT.
 
@@ -21,7 +21,7 @@ A local-first web portal prototype for recording branch IT support requests, tra
 
 - Review incidents submitted through the portal and incidents logged from phone calls in one queue.
 - Update status, add resolution notes, and record the solving user's ID. The elapsed time from submission to resolution is stored for reports.
-- Receive branch hardware into a separate workshop repair register and update its status.
+- Receive the branch-submitted hardware record directly in the zonal queue; no second manual intake record is created. Zonal IT records its receipt date and receiving login ID, marks repair complete, then records whether the item was sent to the branch or Head Office and the handover date.
 - Receive Head Office items into a separate inventory ledger, then record deployment to a branch.
 - Review pending incident and hardware items through the notification menu.
 - Generate date-filtered Incident/Problem, Repair Hardware, and New Inventory reports for print or CSV export.
@@ -81,7 +81,7 @@ The browser UI calls Next.js route handlers. Those handlers validate the local s
 ## Main data registers
 
 - `tickets` — branch problem, type, reporter login ID, submission/resolution timestamps, status, resolution notes, solver login ID, and resolution duration.
-- `hardware_repairs` — faulty branch devices received for workshop repair and their status.
+- `hardware_repairs` — one branch-submitted repair record followed through zonal receipt, receiver ID/date, repair status, and dated handover destination. The database migration adds `zonal_received_at` to existing local databases.
 - `stock_items` / `stock_issues` — available replacement stock and branch issue records.
 - `head_office_inventory` — a separate Head Office receipt and deployment register.
 - `documents` — uploaded requisition metadata and storage paths.

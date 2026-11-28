@@ -28,7 +28,7 @@
 | Submit IT problem | Own branch; login ID is session-derived | Can enter a phone-call problem for a selected branch/user | Same operational access as Zonal IT |
 | View incidents | Only own branch records | Zone-wide register | Zone-wide register |
 | Resolve/update incident | No | Yes; status, notes, solver ID and elapsed time | Yes |
-| Forward faulty hardware | Submit own branch's device | Receive/log and update workshop repair | Same |
+| Forward faulty hardware | Submit only for own branch; choose submission date and device type, or choose Other and type a custom item | Receive the exact branch-submitted queue item; record zonal receipt date and receiver login; mark repaired; record return to branch or send to Head Office with date | Same operational access as Zonal IT |
 | Head Office inventory | No | Receive items and deploy to branches | Same |
 | Shared files | View/download Zonal IT-published files | Upload, view, modify title/replace file, delete | Same |
 | Requisition | Download template; submit private requisition | Review requisitions; upload shared files | Review/manage files and requisitions; account controls |
@@ -40,7 +40,7 @@
 
 1. Branch incidents and Zonal IT phone-call incidents use the same tickets/register/report path. The ticket detail shows reporter login ID, branch, submission time, optional Computer IP and contact; Problem Type appears adjacent to Contact in the submit modal. Zonal IT resolution details are visually emphasized. Branch user can give feedback after resolution; success shows a thank-you message.
 2. Ticket timer starts at submission and runs until resolution; save elapsed seconds and solver login ID for report. Report column order requested: `Ticket, User ID, Branch, Problem Type, Problem, Submit time, Status, Solver ID, Time to solve`.
-3. Faulty branch hardware has its own repair-workshop register. `Receive from Head office` is separate inventory, not the repair register. Head Office ledger follows paper register fields; available items are visually highlighted and deployment is recorded against a branch.
+3. Faulty branch hardware follows a single record from the Branch User queue to Zonal IT workshop. Branch submission has a calendar date and a device-type dropdown (Computer, Monitor, Printer, UPS, Scanner, Keyboard, Mouse, Other); Other stores the typed item name. Zonal IT must not manually create a branch repair record. Zonal IT confirms receipt on that queue item with a receipt date; the signed-in Zonal IT login ID is stored as receiver. After repair, the same record must be handed over to Branch or Head Office with a selected date. `hardware_repairs.zonal_received_at`, `receiver`, `delivered_at`, `handover_to`, `destination`, and `status` track the lifecycle; `activity_log` records zonal actions. `Receive from Head office` is a separate inventory, not the repair register.
 4. Report page is named `Report/Log Register`; it has Incident or Problem, Repair Hardware and New Inventory report types, date range, generate, print and CSV export. The print header should follow the provided fixed-asset report style, adapted to this portal.
 5. Notifications should reflect pending incident/hardware tasks. The Emergency Buffer Stock page should not offer Log Phone Call Incident.
 6. On the ticket detail, current wording is `Wait for Sometime` (the older phrase was `Wait for FRSD`).
@@ -124,12 +124,12 @@ Linux hosting is possible for a controlled pilot, but requires an approved serve
 
 ## 8. Current checkout snapshot (must refresh before acting)
 
-At handoff creation (`2026-11-16` local client date):
+At last update (`2026-11-28` local client date):
 
-- Recent commits observed: `bf30b0a` file management actions, `d3c1cf7` admin controls/separate file permissions, `b00e801` LAN run option/ticket styling, `e4e74be` Head Office review snapshot. These may change; inspect Git.
-- `git status --short` showed `M src/app/page.tsx` and `?? AI_WORKFLOW.md`. The `page.tsx` change predates this handoff task and is user work: preserve it. This workflow document is intentionally new/updated; inspect status again before commit.
+- Recent commit observed: `b60fc3e` Document AI workflow and polish file editor. Inspect Git for the latest commit and remote.
+- The working tree has uncommitted edits in `AI_WORKFLOW.md`, `README.md`, `src/app/api/head-office-inventory/route.ts`, `src/app/api/repairs/route.ts`, `src/app/globals.css`, `src/app/page.tsx`, and `src/lib/db.ts`. Preserve and review the full diff before any commit; do not assume all edits in a shared file came from the current task.
 - Local `data/` contained SQLite and documents. It is runtime state, ignored by Git; preserve it.
-- The earlier chat said Modify dialog work may be uncommitted. Verify the actual diff and behavior; don't assume it has been pushed. Existing source currently shows file list Modify/Delete actions and an edit dialog, but that alone does not prove all requested access behavior works.
+- Current repair workflow intent: branch submission creates the one queue record; Zonal IT receives that record with a date and receiver ID, marks it repaired, then records branch/Head Office destination and date. Current implementation has not been build-verified in this handoff.
 - Build/lint/test status is unknown. Do not describe it as tested.
 
 ## 9. New-chat starter prompt

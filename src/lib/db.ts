@@ -5,8 +5,17 @@ import { branchDirectory } from "@/lib/branch-directory";
 
 declare global { var zonalPortalDb: DatabaseSync | undefined; }
 
+function ensureRepairColumns(database: DatabaseSync) {
+  const columns = database.prepare("PRAGMA table_info(hardware_repairs)").all() as { name: string }[];
+  if (!columns.some((column) => column.name === "submitted_at")) database.exec("ALTER TABLE hardware_repairs ADD COLUMN submitted_at TEXT");
+  if (!columns.some((column) => column.name === "zonal_received_at")) database.exec("ALTER TABLE hardware_repairs ADD COLUMN zonal_received_at TEXT");
+}
+
 export function db() {
-  if (globalThis.zonalPortalDb) return globalThis.zonalPortalDb;
+  if (globalThis.zonalPortalDb) {
+    ensureRepairColumns(globalThis.zonalPortalDb);
+    return globalThis.zonalPortalDb;
+  }
   const folder = join(process.cwd(), "data");
   mkdirSync(folder, { recursive: true });
   const database = new DatabaseSync(join(folder, "zonal-it.sqlite"));
@@ -82,8 +91,7 @@ export function db() {
   if (!ticketColumns.some((column) => column.name === "resolution_seconds")) database.exec("ALTER TABLE tickets ADD COLUMN resolution_seconds INTEGER");
   if (!ticketColumns.some((column) => column.name === "reporter_login_id")) database.exec("ALTER TABLE tickets ADD COLUMN reporter_login_id TEXT NOT NULL DEFAULT ''");
   if (!ticketColumns.some((column) => column.name === "solver_login_id")) database.exec("ALTER TABLE tickets ADD COLUMN solver_login_id TEXT NOT NULL DEFAULT ''");
-  const repairColumns = database.prepare("PRAGMA table_info(hardware_repairs)").all() as { name: string }[];
-  if (!repairColumns.some((column) => column.name === "submitted_at")) database.exec("ALTER TABLE hardware_repairs ADD COLUMN submitted_at TEXT");
+  ensureRepairColumns(database);
   const documentColumns = database.prepare("PRAGMA table_info(documents)").all() as { name: string }[];
   if (!documentColumns.some((column) => column.name === "branch_name")) database.exec("ALTER TABLE documents ADD COLUMN branch_name TEXT");
   if (!documentColumns.some((column) => column.name === "uploaded_by_name")) database.exec("ALTER TABLE documents ADD COLUMN uploaded_by_name TEXT NOT NULL DEFAULT ''");
