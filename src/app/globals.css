@@ -42,3 +42,28 @@ button.inventory-summary-card{width:100%;background:#fff;font:inherit;text-align
 .repair-receipt-summary{display:flex;flex-direction:column;gap:5px;padding:11px 12px;border-left:3px solid #14718a;border-radius:5px;background:#edf6f8;color:#315665;font-size:10px}.repair-receipt-summary>b{color:#164458;font-size:11px}.repair-receipt-summary>p{margin:2px 0 0;line-height:1.45}.repair-action button{max-width:150px;white-space:normal;text-align:right;line-height:1.35}@media(max-width:650px){.repair-action{min-width:112px}.repair-action button{font-size:7px}}
 
 .repair-copy>small:not(.serial){grid-column:1/-1;white-space:normal;line-height:1.35}
+
+.admin-register-actions{white-space:nowrap}.admin-register-actions button{border:1px solid #d8e5e9;background:#fff;color:#155a6c;border-radius:5px;padding:4px 7px;margin:0 2px;font:inherit;font-size:9px;cursor:pointer}.admin-register-actions button:last-child{color:#a63d37;border-color:#f0d6d3}.admin-register-modal{width:min(760px,100%)}@media print{.admin-register-actions{display:none!important}}
+
+@media screen{
+  .portal{font-size:14px;color:#173b4b;background:#edf2f6}
+  .utility-bar{font-size:11px;color:#f1f6f7}
+  .masthead .brand-copy strong{font-size:17px}.masthead .brand-copy span{font-size:10px}
+  .nav-caption{font-size:10px;letter-spacing:.7px}.side-link{font-size:12px;height:42px;color:#e2edf0}.side-link.active{color:#fff}
+  .page-heading h1{font-size:21px;color:#123e50}.page-heading p{font-size:12px;color:#536f7d}
+  .heading-actions button,.register-nav button,.btn-navy,.btn-coral,.btn-outline{font-size:12px;min-height:37px}
+  .metric-card small{font-size:12px;color:#486473}.metric-card strong{font-size:23px}.metric-card>div>span{font-size:10px;color:#536f7d}
+  .work-head h2{font-size:12px;letter-spacing:.55px}.work-head p{font-size:10px;color:#d9e9ed}.work-head button{font-size:11px}
+  .status-filters button{font-size:10px;padding:5px 9px;color:#526a78}.queue-controls input,.search-box input{font-size:12px}
+  .incident-name b,.repair-copy>b{font-size:12px;color:#153e50}.incident-name>span{font-size:9px}.incident-name small{font-size:9px}
+  .incident-copy p,.repair-copy p{font-size:11px;color:#294e5d}.incident-copy>small,.repair-copy>small{font-size:10px;color:#526b79}.repair-copy .serial{font-size:10px}
+  .incident-state,.repair-action button,.repair-status{font-size:10px}.panel-foot{font-size:10px;color:#536b79}.panel-foot button{font-size:10px}.no-rows{font-size:12px;color:#526b79}
+  .secondary-panel h2{font-size:18px;color:#123e50}.secondary-panel>p{font-size:12px;color:#536f7d}.secondary-panel label,.report-panel label{font-size:11px;color:#405d6b}
+  .stock-card b{font-size:12px;color:#405d6b}.stock-card strong{font-size:25px}.stock-card span{font-size:10px;color:#087044}
+  .report-summary span{font-size:11px;color:#405d6b}.report-summary b{font-size:19px}.report-table-wrap table{font-size:11px}.incident-report-table th,.inventory-table th{font-size:11px;color:#fff}.incident-report-table td,.inventory-table td{font-size:11px;color:#294653}
+  .portal-modal>label,.form-pair label,.forward-form label{font-size:11px;color:#405d6b}.portal-modal input,.portal-modal select,.portal-modal textarea,.forward-form input,.forward-form textarea{font-size:12px;color:#183e4e}.modal-head small{font-size:10px}.modal-head h2{font-size:19px}.modal-head p{font-size:11px;color:#536f7d}
+  .office-meta b{font-size:11px}.office-meta>span{font-size:10px}.office-meta small{font-size:9px}
+  .portal-footer{font-size:10px;color:#536b79}.toast{font-size:12px}
+  .login-brand b{font-size:16px}.login-brand span{font-size:11px}.login-card h1{font-size:23px}.login-subtitle{font-size:12px}.login-card form label{font-size:12px}.login-card form input,.login-card form select{font-size:13px}.login-submit{font-size:13px}.login-note{font-size:11px}.login-help,.login-footer{font-size:10px}
+  .portal :focus-visible,.login-page :focus-visible{outline:3px solid #39a6bd;outline-offset:2px}
+}
